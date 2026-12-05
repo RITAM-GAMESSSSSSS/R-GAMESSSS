@@ -75,7 +75,7 @@
       text-transform: uppercase;
     }
 
-    /* Admin Badge (Only visible when unlocked) */
+    /* Admin Badge (Hidden from visitors; appears on 5 taps or ?admin=1) */
     .admin-btn {
       display: none;
       align-items: center;
@@ -156,7 +156,7 @@
       max-width: 440px;
     }
 
-    /* Download Button Only */
+    /* Direct Download Button */
     .download-btn {
       width: 100%;
       max-width: 420px;
@@ -312,7 +312,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Special Shareable Link Box */
     .share-box {
       margin-top: 14px;
       padding: 12px;
@@ -371,12 +370,13 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
+  <!-- Top Navbar (Auto-detects 1000168015.png from your folder) -->
   <header class="navbar">
     <div class="brand" id="brandTapTrigger" title="RITAM GAMES">
       <img
         id="siteLogoImg"
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161625'/%3E%3Ctext x='50' y='58' font-family='sans-serif' font-weight='900' font-size='36' fill='%23ffcc00' text-anchor='middle'%3ERG%3C/text%3E%3C/svg%3E"
+        src="1000168015.png"
+        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23161625\'/%3E%3Ctext x=\'50\' y=\'58\' font-family=\'sans-serif\' font-weight=\'900\' font-size=\'36\' fill=\'%23ffcc00\' text-anchor=\'middle\'%3ERG%3C/text%3E%3C/svg%3E'"
         alt="RITAM GAMES"
         class="brand-logo"
       />
@@ -385,13 +385,14 @@
     <button class="admin-btn" id="openEditorBtn">Backend Panel</button>
   </header>
 
-  <!-- Main Hero Section (Public View) -->
+  <!-- Main Hero Section -->
   <main class="hero">
     <!-- Game Logo Above Game Name -->
     <div class="game-logo-wrapper">
       <img
         id="gameLogoDisplay"
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161625'/%3E%3Ctext x='50' y='56' font-family='sans-serif' font-weight='800' font-size='22' fill='%239ca3af' text-anchor='middle'%3ELOGO%3C/text%3E%3C/svg%3E"
+        src="game-logo.png"
+        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23161625\'/%3E%3Ctext x=\'50\' y=\'56\' font-family=\'sans-serif\' font-weight=\'800\' font-size=\'22\' fill=\'%239ca3af\' text-anchor=\'middle\'%3ELOGO%3C/text%3E%3C/svg%3E'"
         alt="Game Logo"
         class="game-logo-img"
       />
@@ -404,11 +405,11 @@
 
     <!-- Game Description -->
     <p id="gameDescDisplay" class="game-description">
-      Official game release by RITAM GAMES. Tap the button below to download and start playing now.
+      Official game release by RITAM GAMES. Tap the button below to download the APK directly from our server.
     </p>
 
-    <!-- Download Button Only -->
-    <a id="downloadLinkDisplay" href="#download" class="download-btn" target="_blank" rel="noopener">
+    <!-- Direct Self-Hosted Download Button -->
+    <a id="downloadLinkDisplay" href="./game.apk" download="RITAM_GAMES.apk" class="download-btn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
@@ -426,43 +427,33 @@
         <button class="close-modal" id="closeEditorBtn">&times;</button>
       </div>
 
-      <!-- 1. Website Brand Logo -->
+      <!-- 1. Game Logo Only -->
       <div class="form-group">
-        <label>1. Website Logo (Top-Left RITAM GAMES)</label>
-        <input type="text" id="inputSiteLogoUrl" placeholder="Paste logo image URL or select file below" />
-        <div class="file-picker-row">
-          <img id="previewSiteLogo" src="" alt="Preview" />
-          <input type="file" id="inputSiteLogoFile" accept="image/*" />
-        </div>
-      </div>
-
-      <!-- 2. Game Logo -->
-      <div class="form-group">
-        <label>2. Game Logo (Center Above Game Name)</label>
-        <input type="text" id="inputGameLogoUrl" placeholder="Paste game logo URL or select file below" />
+        <label>1. Game Logo (Filename in folder or Choose File)</label>
+        <input type="text" id="inputGameLogoUrl" placeholder="e.g. game-logo.png" />
         <div class="file-picker-row">
           <img id="previewGameLogo" src="" alt="Preview" />
           <input type="file" id="inputGameLogoFile" accept="image/*" />
         </div>
       </div>
 
-      <!-- 3. Game Name -->
+      <!-- 2. Game Name -->
       <div class="form-group">
-        <label>3. Game Name</label>
-        <input type="text" id="inputGameName" placeholder="e.g. SKY LEGENDS" />
+        <label>2. Game Name</label>
+        <input type="text" id="inputGameName" placeholder="e.g. Manual Truck Driving 3D" />
       </div>
 
-      <!-- 4. Game Description -->
+      <!-- 3. Game Description -->
       <div class="form-group">
-        <label>4. Game Description</label>
+        <label>3. Game Description</label>
         <textarea id="inputGameDesc" placeholder="Enter your game description..."></textarea>
       </div>
 
-      <!-- 5. Backend Download Link -->
+      <!-- 4. Direct APK File Link -->
       <div class="form-group">
-        <label>5. Backend Game Download Link (APK / ZIP / Drive / MediaFire)</label>
-        <input type="text" id="inputDownloadUrl" placeholder="https://your-direct-download-link.com/game.apk" />
-        <p class="hint-text">Visitors will only see the DOWNLOAD NOW button. This link stays attached in the backend.</p>
+        <label>4. Your APK File Name or Link</label>
+        <input type="text" id="inputDownloadUrl" placeholder="e.g. ./Manual%20Truck%20Driving%203D_2.0.apk" />
+        <p class="hint-text">Put your APK inside the same GitHub folder as <b>index.html</b> and enter its filename or full link here.</p>
       </div>
 
       <button class="save-btn" id="saveDetailsBtn">SAVE & GENERATE SPECIAL LINK</button>
@@ -474,15 +465,14 @@
           <input type="text" id="specialLinkOutput" readonly />
           <button class="copy-btn" id="copySpecialLinkBtn">COPY</button>
         </div>
-        <p class="hint-text">Share this special link with players. Anyone opening this link sees your Game Logo, Name, Description, and Download button.</p>
+        <p class="hint-text">Anyone opening this link downloads the APK directly from your website.</p>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'ritam_games_backend_v3';
+    const STORAGE_KEY = 'ritam_games_direct_v5';
 
-    const siteLogoImg = document.getElementById('siteLogoImg');
     const gameLogoDisplay = document.getElementById('gameLogoDisplay');
     const gameTitleDisplay = document.getElementById('gameTitleDisplay');
     const gameDescDisplay = document.getElementById('gameDescDisplay');
@@ -493,10 +483,6 @@
     const openEditorBtn = document.getElementById('openEditorBtn');
     const closeEditorBtn = document.getElementById('closeEditorBtn');
     const saveDetailsBtn = document.getElementById('saveDetailsBtn');
-
-    const inputSiteLogoUrl = document.getElementById('inputSiteLogoUrl');
-    const inputSiteLogoFile = document.getElementById('inputSiteLogoFile');
-    const previewSiteLogo = document.getElementById('previewSiteLogo');
 
     const inputGameLogoUrl = document.getElementById('inputGameLogoUrl');
     const inputGameLogoFile = document.getElementById('inputGameLogoFile');
@@ -510,7 +496,6 @@
     const specialLinkOutput = document.getElementById('specialLinkOutput');
     const copySpecialLinkBtn = document.getElementById('copySpecialLinkBtn');
 
-    let uploadedSiteLogoBase64 = '';
     let uploadedGameLogoBase64 = '';
     let logoTapCount = 0;
     let logoTapTimer = null;
@@ -525,21 +510,20 @@
     }
 
     function encodePayload(obj) {
-      const jsonStr = JSON.stringify(obj);
-      return btoa(unescape(encodeURIComponent(jsonStr)));
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
     }
 
     function decodePayload(str) {
-      const jsonStr = decodeURIComponent(escape(atob(str)));
-      return JSON.parse(jsonStr);
+      return JSON.parse(decodeURIComponent(escape(atob(str))));
     }
 
     function applyConfig(data) {
-      if (data.siteLogo) siteLogoImg.src = data.siteLogo;
       if (data.gameLogo) gameLogoDisplay.src = data.gameLogo;
       if (data.name) {
         gameTitleDisplay.innerHTML = formatTitle(data.name);
         document.title = `${data.name} - RITAM GAMES`;
+        const cleanFileName = data.name.replace(/[^a-zA-Z0-9_-]/g, '_') + '.apk';
+        downloadLinkDisplay.setAttribute('download', cleanFileName);
       }
       if (data.desc) gameDescDisplay.textContent = data.desc;
       if (data.url) downloadLinkDisplay.href = data.url;
@@ -547,30 +531,23 @@
 
     function buildSpecialLink(data) {
       const baseUrl = window.location.origin + window.location.pathname;
-      // Include URL-based logos in link; skip huge base64 strings so URL stays clean and shareable
       const shareData = {
         name: data.name,
         desc: data.desc,
         url: data.url,
-        siteLogo: data.siteLogo && !data.siteLogo.startsWith('data:') ? data.siteLogo : '',
-        gameLogo: data.gameLogo && !data.gameLogo.startsWith('data:') ? data.gameLogo : ''
+        gameLogo: data.gameLogo && !data.gameLogo.startsWith('data:') ? data.gameLogo : 'game-logo.png'
       };
-      const token = encodePayload(shareData);
-      return `${baseUrl}?game=${encodeURIComponent(token)}`;
+      return `${baseUrl}?game=${encodeURIComponent(encodePayload(shareData))}`;
     }
 
     function initPage() {
       const params = new URLSearchParams(window.location.search);
-
-      // 1. Check if opened via Special Game Link (?game=...)
       const gameToken = params.get('game');
       if (gameToken) {
         try {
-          const sharedData = decodePayload(gameToken);
-          applyConfig(sharedData);
+          applyConfig(decodePayload(gameToken));
         } catch (e) {}
       } else {
-        // 2. Otherwise load from localStorage
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           try {
@@ -579,14 +556,12 @@
         }
       }
 
-      // 3. Check if ?admin=1 is in URL to unlock Backend Panel automatically
       if (params.get('admin') === '1') {
         openEditorBtn.classList.add('visible');
         openBackendModal();
       }
     }
 
-    // Secret 5-tap on top-left RITAM GAMES logo to open Backend Panel on mobile
     brandTapTrigger.addEventListener('click', () => {
       logoTapCount++;
       clearTimeout(logoTapTimer);
@@ -601,14 +576,9 @@
     function openBackendModal() {
       inputGameName.value = gameTitleDisplay.textContent.trim();
       inputGameDesc.value = gameDescDisplay.textContent.trim();
-      const currentHref = downloadLinkDisplay.getAttribute('href');
-      inputDownloadUrl.value = (currentHref && currentHref !== '#download') ? currentHref : '';
+      inputDownloadUrl.value = downloadLinkDisplay.getAttribute('href') || './game.apk';
 
-      inputSiteLogoUrl.value = siteLogoImg.src.startsWith('data:') ? '' : siteLogoImg.src;
-      previewSiteLogo.src = siteLogoImg.src;
-      uploadedSiteLogoBase64 = '';
-
-      inputGameLogoUrl.value = gameLogoDisplay.src.startsWith('data:') ? '' : gameLogoDisplay.src;
+      inputGameLogoUrl.value = gameLogoDisplay.getAttribute('src').startsWith('data:') ? 'game-logo.png' : gameLogoDisplay.getAttribute('src');
       previewGameLogo.src = gameLogoDisplay.src;
       uploadedGameLogoBase64 = '';
 
@@ -616,21 +586,7 @@
     }
 
     openEditorBtn.addEventListener('click', openBackendModal);
-
-    closeEditorBtn.addEventListener('click', () => {
-      editorModal.classList.remove('active');
-    });
-
-    inputSiteLogoFile.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedSiteLogoBase64 = reader.result;
-        previewSiteLogo.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
+    closeEditorBtn.addEventListener('click', () => editorModal.classList.remove('active'));
 
     inputGameLogoFile.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -645,19 +601,16 @@
 
     saveDetailsBtn.addEventListener('click', () => {
       const finalData = {
-        siteLogo: uploadedSiteLogoBase64 || inputSiteLogoUrl.value.trim() || siteLogoImg.src,
-        gameLogo: uploadedGameLogoBase64 || inputGameLogoUrl.value.trim() || gameLogoDisplay.src,
+        gameLogo: uploadedGameLogoBase64 || inputGameLogoUrl.value.trim() || 'game-logo.png',
         name: inputGameName.value.trim() || 'YOUR GAME NAME',
         desc: inputGameDesc.value.trim() || 'Official game release by RITAM GAMES.',
-        url: inputDownloadUrl.value.trim() || '#download'
+        url: inputDownloadUrl.value.trim() || './game.apk'
       };
 
       applyConfig(finalData);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(finalData));
 
-      // Generate Special Shareable Link
-      const specialUrl = buildSpecialLink(finalData);
-      specialLinkOutput.value = specialUrl;
+      specialLinkOutput.value = buildSpecialLink(finalData);
       specialLinkBox.classList.add('active');
     });
 
