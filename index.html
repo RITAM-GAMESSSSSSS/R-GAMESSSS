@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RITAM GAMES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0e18;
+      --bg-nav: #0a0a12;
+      --bg-card: #161625;
+      --accent-gold: #ffcc00;
+      --accent-gold-hover: #e6b800;
+      --text-white: #ffffff;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --success-green: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 25%, #1c1b33 0%, #0e0e18 70%);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: #1a1a24;
+    }
+
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: var(--text-white);
+      text-transform: uppercase;
+    }
+
+    /* Admin Badge (Only visible when unlocked) */
+    .admin-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: rgba(255, 204, 0, 0.14);
+      border: 1px solid rgba(255, 204, 0, 0.4);
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .admin-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Main Hero Section */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 22px 60px;
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Game Logo Above Game Name */
+    .game-logo-wrapper {
+      width: 115px;
+      height: 115px;
+      border-radius: 26px;
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 204, 0, 0.35);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 204, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .game-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Game Name */
+    .game-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 8vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin-bottom: 16px;
+    }
+
+    .game-title span {
+      color: var(--accent-gold);
+    }
+
+    /* Game Description */
+    .game-description {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      max-width: 440px;
+    }
+
+    /* Download Button Only */
+    .download-btn {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--accent-gold);
+      color: #0b0b12;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 17px 24px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(255, 204, 0, 0.22);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background-color: var(--accent-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Backend / Admin Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #141422;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input[type="text"],
+    .form-group textarea {
+      width: 100%;
+      background: #0c0c16;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .file-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .file-picker-row img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .file-picker-row input[type="file"] {
+      width: 100%;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    .save-btn {
+      width: 100%;
+      background: var(--accent-gold);
+      color: #0b0b12;
+      font-weight: 800;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Special Shareable Link Box */
+    .share-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      display: none;
+    }
+
+    .share-box.active {
+      display: block;
+    }
+
+    .share-box-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--success-green);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .share-link-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .share-link-row input {
+      flex: 1;
+      background: #0a0a12;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: #fff;
+      font-size: 0.8rem;
+    }
+
+    .copy-btn {
+      background: var(--success-green);
+      color: #051b0d;
+      border: none;
+      border-radius: 7px;
+      padding: 0 14px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .hint-text {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="brand" id="brandTapTrigger" title="RITAM GAMES">
+      <img
+        id="siteLogoImg"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161625'/%3E%3Ctext x='50' y='58' font-family='sans-serif' font-weight='900' font-size='36' fill='%23ffcc00' text-anchor='middle'%3ERG%3C/text%3E%3C/svg%3E"
+        alt="RITAM GAMES"
+        class="brand-logo"
+      />
+      <span class="brand-name">RITAM GAMES</span>
+    </div>
+    <button class="admin-btn" id="openEditorBtn">Backend Panel</button>
+  </header>
+
+  <!-- Main Hero Section (Public View) -->
+  <main class="hero">
+    <!-- Game Logo Above Game Name -->
+    <div class="game-logo-wrapper">
+      <img
+        id="gameLogoDisplay"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161625'/%3E%3Ctext x='50' y='56' font-family='sans-serif' font-weight='800' font-size='22' fill='%239ca3af' text-anchor='middle'%3ELOGO%3C/text%3E%3C/svg%3E"
+        alt="Game Logo"
+        class="game-logo-img"
+      />
+    </div>
+
+    <!-- Game Name -->
+    <h1 id="gameTitleDisplay" class="game-title">
+      YOUR <span>GAME</span> NAME
+    </h1>
+
+    <!-- Game Description -->
+    <p id="gameDescDisplay" class="game-description">
+      Official game release by RITAM GAMES. Tap the button below to download and start playing now.
+    </p>
+
+    <!-- Download Button Only -->
+    <a id="downloadLinkDisplay" href="#download" class="download-btn" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      DOWNLOAD NOW
+    </a>
+  </main>
+
+  <!-- Backend / Admin Editor Modal -->
+  <div class="modal-overlay" id="editorModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Backend Upload & Link Manager</h3>
+        <button class="close-modal" id="closeEditorBtn">&times;</button>
+      </div>
+
+      <!-- 1. Website Brand Logo -->
+      <div class="form-group">
+        <label>1. Website Logo (Top-Left RITAM GAMES)</label>
+        <input type="text" id="inputSiteLogoUrl" placeholder="Paste logo image URL or select file below" />
+        <div class="file-picker-row">
+          <img id="previewSiteLogo" src="" alt="Preview" />
+          <input type="file" id="inputSiteLogoFile" accept="image/*" />
+        </div>
+      </div>
+
+      <!-- 2. Game Logo -->
+      <div class="form-group">
+        <label>2. Game Logo (Center Above Game Name)</label>
+        <input type="text" id="inputGameLogoUrl" placeholder="Paste game logo URL or select file below" />
+        <div class="file-picker-row">
+          <img id="previewGameLogo" src="" alt="Preview" />
+          <input type="file" id="inputGameLogoFile" accept="image/*" />
+        </div>
+      </div>
+
+      <!-- 3. Game Name -->
+      <div class="form-group">
+        <label>3. Game Name</label>
+        <input type="text" id="inputGameName" placeholder="e.g. SKY LEGENDS" />
+      </div>
+
+      <!-- 4. Game Description -->
+      <div class="form-group">
+        <label>4. Game Description</label>
+        <textarea id="inputGameDesc" placeholder="Enter your game description..."></textarea>
+      </div>
+
+      <!-- 5. Backend Download Link -->
+      <div class="form-group">
+        <label>5. Backend Game Download Link (APK / ZIP / Drive / MediaFire)</label>
+        <input type="text" id="inputDownloadUrl" placeholder="https://your-direct-download-link.com/game.apk" />
+        <p class="hint-text">Visitors will only see the DOWNLOAD NOW button. This link stays attached in the backend.</p>
+      </div>
+
+      <button class="save-btn" id="saveDetailsBtn">SAVE & GENERATE SPECIAL LINK</button>
+
+      <!-- Generated Special Game Link -->
+      <div class="share-box" id="specialLinkBox">
+        <div class="share-box-title">Special Shareable Game Link Ready</div>
+        <div class="share-link-row">
+          <input type="text" id="specialLinkOutput" readonly />
+          <button class="copy-btn" id="copySpecialLinkBtn">COPY</button>
+        </div>
+        <p class="hint-text">Share this special link with players. Anyone opening this link sees your Game Logo, Name, Description, and Download button.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ritam_games_backend_v3';
+
+    const siteLogoImg = document.getElementById('siteLogoImg');
+    const gameLogoDisplay = document.getElementById('gameLogoDisplay');
+    const gameTitleDisplay = document.getElementById('gameTitleDisplay');
+    const gameDescDisplay = document.getElementById('gameDescDisplay');
+    const downloadLinkDisplay = document.getElementById('downloadLinkDisplay');
+
+    const brandTapTrigger = document.getElementById('brandTapTrigger');
+    const editorModal = document.getElementById('editorModal');
+    const openEditorBtn = document.getElementById('openEditorBtn');
+    const closeEditorBtn = document.getElementById('closeEditorBtn');
+    const saveDetailsBtn = document.getElementById('saveDetailsBtn');
+
+    const inputSiteLogoUrl = document.getElementById('inputSiteLogoUrl');
+    const inputSiteLogoFile = document.getElementById('inputSiteLogoFile');
+    const previewSiteLogo = document.getElementById('previewSiteLogo');
+
+    const inputGameLogoUrl = document.getElementById('inputGameLogoUrl');
+    const inputGameLogoFile = document.getElementById('inputGameLogoFile');
+    const previewGameLogo = document.getElementById('previewGameLogo');
+
+    const inputGameName = document.getElementById('inputGameName');
+    const inputGameDesc = document.getElementById('inputGameDesc');
+    const inputDownloadUrl = document.getElementById('inputDownloadUrl');
+
+    const specialLinkBox = document.getElementById('specialLinkBox');
+    const specialLinkOutput = document.getElementById('specialLinkOutput');
+    const copySpecialLinkBtn = document.getElementById('copySpecialLinkBtn');
+
+    let uploadedSiteLogoBase64 = '';
+    let uploadedGameLogoBase64 = '';
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    function formatTitle(title) {
+      const words = title.trim().split(/\s+/);
+      if (words.length >= 2) {
+        const mid = Math.floor(words.length / 2);
+        return words.map((w, i) => i === mid ? `<span>${w}</span>` : w).join(' ');
+      }
+      return `<span>${title}</span>`;
+    }
+
+    function encodePayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      return btoa(unescape(encodeURIComponent(jsonStr)));
+    }
+
+    function decodePayload(str) {
+      const jsonStr = decodeURIComponent(escape(atob(str)));
+      return JSON.parse(jsonStr);
+    }
+
+    function applyConfig(data) {
+      if (data.siteLogo) siteLogoImg.src = data.siteLogo;
+      if (data.gameLogo) gameLogoDisplay.src = data.gameLogo;
+      if (data.name) {
+        gameTitleDisplay.innerHTML = formatTitle(data.name);
+        document.title = `${data.name} - RITAM GAMES`;
+      }
+      if (data.desc) gameDescDisplay.textContent = data.desc;
+      if (data.url) downloadLinkDisplay.href = data.url;
+    }
+
+    function buildSpecialLink(data) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      // Include URL-based logos in link; skip huge base64 strings so URL stays clean and shareable
+      const shareData = {
+        name: data.name,
+        desc: data.desc,
+        url: data.url,
+        siteLogo: data.siteLogo && !data.siteLogo.startsWith('data:') ? data.siteLogo : '',
+        gameLogo: data.gameLogo && !data.gameLogo.startsWith('data:') ? data.gameLogo : ''
+      };
+      const token = encodePayload(shareData);
+      return `${baseUrl}?game=${encodeURIComponent(token)}`;
+    }
+
+    function initPage() {
+      const params = new URLSearchParams(window.location.search);
+
+      // 1. Check if opened via Special Game Link (?game=...)
+      const gameToken = params.get('game');
+      if (gameToken) {
+        try {
+          const sharedData = decodePayload(gameToken);
+          applyConfig(sharedData);
+        } catch (e) {}
+      } else {
+        // 2. Otherwise load from localStorage
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            applyConfig(JSON.parse(saved));
+          } catch (e) {}
+        }
+      }
+
+      // 3. Check if ?admin=1 is in URL to unlock Backend Panel automatically
+      if (params.get('admin') === '1') {
+        openEditorBtn.classList.add('visible');
+        openBackendModal();
+      }
+    }
+
+    // Secret 5-tap on top-left RITAM GAMES logo to open Backend Panel on mobile
+    brandTapTrigger.addEventListener('click', () => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openEditorBtn.classList.add('visible');
+        openBackendModal();
+      }
+    });
+
+    function openBackendModal() {
+      inputGameName.value = gameTitleDisplay.textContent.trim();
+      inputGameDesc.value = gameDescDisplay.textContent.trim();
+      const currentHref = downloadLinkDisplay.getAttribute('href');
+      inputDownloadUrl.value = (currentHref && currentHref !== '#download') ? currentHref : '';
+
+      inputSiteLogoUrl.value = siteLogoImg.src.startsWith('data:') ? '' : siteLogoImg.src;
+      previewSiteLogo.src = siteLogoImg.src;
+      uploadedSiteLogoBase64 = '';
+
+      inputGameLogoUrl.value = gameLogoDisplay.src.startsWith('data:') ? '' : gameLogoDisplay.src;
+      previewGameLogo.src = gameLogoDisplay.src;
+      uploadedGameLogoBase64 = '';
+
+      editorModal.classList.add('active');
+    }
+
+    openEditorBtn.addEventListener('click', openBackendModal);
+
+    closeEditorBtn.addEventListener('click', () => {
+      editorModal.classList.remove('active');
+    });
+
+    inputSiteLogoFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedSiteLogoBase64 = reader.result;
+        previewSiteLogo.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    inputGameLogoFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedGameLogoBase64 = reader.result;
+        previewGameLogo.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    saveDetailsBtn.addEventListener('click', () => {
+      const finalData = {
+        siteLogo: uploadedSiteLogoBase64 || inputSiteLogoUrl.value.trim() || siteLogoImg.src,
+        gameLogo: uploadedGameLogoBase64 || inputGameLogoUrl.value.trim() || gameLogoDisplay.src,
+        name: inputGameName.value.trim() || 'YOUR GAME NAME',
+        desc: inputGameDesc.value.trim() || 'Official game release by RITAM GAMES.',
+        url: inputDownloadUrl.value.trim() || '#download'
+      };
+
+      applyConfig(finalData);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(finalData));
+
+      // Generate Special Shareable Link
+      const specialUrl = buildSpecialLink(finalData);
+      specialLinkOutput.value = specialUrl;
+      specialLinkBox.classList.add('active');
+    });
+
+    copySpecialLinkBtn.addEventListener('click', () => {
+      specialLinkOutput.select();
+      navigator.clipboard.writeText(specialLinkOutput.value);
+      copySpecialLinkBtn.textContent = 'COPIED!';
+      setTimeout(() => { copySpecialLinkBtn.textContent = 'COPY'; }, 1800);
+    });
+
+    initPage();
+  </script>
+</body>
+</html>
